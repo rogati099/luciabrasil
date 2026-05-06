@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lucia Brasil – Terapeuta Consteladora & Reikiana</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{--purple:#6b4e8a;--purple-light:#9b7ab8;--purple-pale:#f3eef8;--gold:#c9a96e;--gold-light:#f0e0c0;--dark:#2c2035;--text:#4a3f5c;--white:#fdfcff;--gray:#8a8097;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Lato',sans-serif;color:var(--text);background:var(--white);}
+  nav{position:fixed;top:0;width:100%;z-index:999;background:rgba(253,252,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(107,78,138,.1);padding:16px 5%;display:flex;justify-content:space-between;align-items:center;}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--purple);font-weight:600;letter-spacing:1px;}
+  .logo span{color:var(--gold);}
+  .nav-links{display:flex;gap:32px;list-style:none;}
+  .nav-links a{text-decoration:none;color:var(--text);font-size:.85rem;letter-spacing:1px;text-transform:uppercase;transition:color .3s;}
+  .nav-links a:hover{color:var(--purple);}
+  .nav-btn{background:var(--purple);color:#fff;border:none;padding:10px 24px;border-radius:30px;font-size:.85rem;letter-spacing:1px;cursor:pointer;text-transform:uppercase;text-decoration:none;transition:all .3s;}
+  .nav-btn:hover{background:var(--gold);transform:translateY(-1px);}
+  .hero{min-height:100vh;background:linear-gradient(135deg,#1a0f2e 0%,#3d2060 40%,#6b4e8a 70%,#9b7ab8 100%);display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 5% 80px;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+  .hero-particles{position:absolute;inset:0;pointer-events:none;}
+  .particle{position:absolute;border-radius:50%;background:rgba(201,169,110,.3);animation:float linear infinite;}
+  @keyframes float{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:.3}100%{transform:translateY(-20px) scale(1);opacity:0}}
+  .hero-content{position:relative;z-index:2;max-width:750px;}
+  .hero-badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:6px 20px;border-radius:30px;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:24px;}
+  .hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,5.5rem);color:#fff;font-weight:300;line-height:1.1;margin-bottom:16px;}
+  .hero h1 em{font-style:italic;color:var(--gold-light);}
+  .hero-subtitle{font-size:1rem;color:rgba(255,255,255,.75);letter-spacing:2px;text-transform:uppercase;margin-bottom:40px;}
+  .hero-desc{color:rgba(255,255,255,.7);font-size:1.05rem;line-height:1.8;margin-bottom:48px;max-width:560px;margin-left:auto;margin-right:auto;}
+  .hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn-primary{background:var(--gold);color:var(--dark);padding:16px 40px;border-radius:50px;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;font-weight:700;transition:all .3s;border:none;cursor:pointer;}
+  .btn-primary:hover{background:#fff;transform:translateY(-3px);box-shadow:0 20px 40px rgba(0,0,0,.3);}
+  .btn-outline{border:1px solid rgba(255,255,255,.5);color:#fff;padding:16px 40px;border-radius:50px;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all .3s;}
+  .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.1);}
+  .hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.5);font-size:.7rem;letter-spacing:2px;text-transform:uppercase;}
+  .scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,rgba(255,255,255,.5),transparent);animation:sp 2s ease-in-out infinite;}
+  @keyframes sp{0%,100%{opacity:.5}50%{opacity:1}}
+  section{padding:100px 5%;}
+  .section-tag{display:inline-block;color:var(--gold);font-size:.75rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;}
+  .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3rem);color:var(--dark);font-weight:300;line-height:1.2;margin-bottom:20px;}
+  .section-title em{font-style:italic;color:var(--purple);}
+  .divider{width:60px;height:2px;background:linear-gradient(to right,var(--gold),transparent);margin:20px 0 30px;}
+  .about{background:var(--white);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1100px;margin:0 auto;}
+  .about-img-wrap{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:linear-gradient(135deg,var(--purple-pale),var(--purple-light));display:flex;align-items:center;justify-content:center;}
+  .about-img-placeholder{text-align:center;color:#fff;font-family:'Cormorant Garamond',serif;}
+  .about-img-placeholder .initial{width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:3rem;border:2px solid rgba(255,255,255,.4);}
+  .about-badge{position:absolute;bottom:24px;right:-20px;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 20px 60px rgba(107,78,138,.15);text-align:center;}
+  .about-badge .num{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--purple);font-weight:600;}
+  .about-badge .label{font-size:.7rem;color:var(--gray);text-transform:uppercase;letter-spacing:1px;}
+  .about-text p{color:var(--gray);line-height:1.9;margin-bottom:16px;}
+  .about-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+  .tag{background:var(--purple-pale);color:var(--purple);padding:8px 16px;border-radius:30px;font-size:.8rem;}
+  .services{background:var(--dark);}
+  .services .section-title{color:#fff;}
+  .services-intro{color:rgba(255,255,255,.6);max-width:560px;line-height:1.8;margin-bottom:60px;}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+  .service-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:40px 32px;transition:all .3s;position:relative;overflow:hidden;}
+  .service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--gold),var(--purple-light));transform:scaleX(0);transition:transform .3s;}
+  .service-card:hover{background:rgba(255,255,255,.07);transform:translateY(-6px);}
+  .service-card:hover::before{transform:scaleX(1);}
+  .service-icon{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--purple-light));display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:24px;}
+  .service-card h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:#fff;margin-bottom:12px;font-weight:400;}
+  .service-card p{color:rgba(255,255,255,.55);line-height:1.8;font-size:.92rem;margin-bottom:20px;}
+  .service-duration{color:var(--gold);font-size:.8rem;letter-spacing:1px;}
+  .how{background:var(--purple-pale);}
+  .how-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;margin-top:60px;}
+  .step{text-align:center;}
+  .step-num{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--purple-light));color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.8rem;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-weight:600;}
+  .step h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--dark);margin-bottom:10px;}
+  .step p{color:var(--gray);font-size:.9rem;line-height:1.7;}
+  .booking{background:var(--white);}
+  .booking-wrap{max-width:700px;margin:0 auto;}
+  .booking-form{background:#fff;border-radius:24px;padding:48px;box-shadow:0 30px 80px rgba(107,78,138,.12);border:1px solid rgba(107,78,138,.08);}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .form-group{display:flex;flex-direction:column;gap:8px;}
+  .form-group.full{grid-column:1/-1;}
+  label{font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--purple);font-weight:700;}
+  input,select,textarea{border:1px solid rgba(107,78,138,.2);border-radius:12px;padding:14px 16px;font-family:'Lato',sans-serif;font-size:.95rem;color:var(--dark);background:#fdfcff;transition:all .3s;outline:none;}
+  input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(107,78,138,.1);}
+  textarea{resize:vertical;min-height:100px;}
+  .slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:8px;}
+  .slot-btn{border:1px solid rgba(107,78,138,.25);background:#fdfcff;border-radius:10px;padding:10px 8px;font-size:.82rem;color:var(--text);cursor:pointer;transition:all .2s;text-align:center;font-family:'Lato',sans-serif;}
+  .slot-btn:hover,.slot-btn.selected{background:var(--purple);color:#fff;border-color:var(--purple);}
+  .slot-btn.booked{opacity:.4;cursor:not-allowed;background:#eee;color:#999;}
+  .submit-btn{width:100%;padding:18px;background:linear-gradient(135deg,var(--purple),var(--purple-light));color:#fff;border:none;border-radius:14px;font-size:1rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:'Lato',sans-serif;font-weight:700;margin-top:24px;transition:all .3s;}
+  .submit-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 40px rgba(107,78,138,.35);}
+  .submit-btn:disabled{opacity:.6;cursor:not-allowed;}
+  .success-msg{display:none;text-align:center;padding:48px 32px;}
+  .success-icon{font-size:4rem;margin-bottom:16px;}
+  .success-msg h3{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--dark);margin-bottom:12px;}
+  .success-msg p{color:var(--gray);line-height:1.7;}
+  footer{background:var(--dark);color:rgba(255,255,255,.5);text-align:center;padding:60px 5%;font-size:.85rem;line-height:2;}
+  footer .footer-name{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:#fff;font-weight:300;margin-bottom:8px;}
+  footer .footer-name span{color:var(--gold);}
+  .whatsapp-float{position:fixed;bottom:30px;right:30px;z-index:998;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(37,211,102,.4);text-decoration:none;font-size:1.8rem;transition:all .3s;}
+  .whatsapp-float:hover{transform:scale(1.1);}
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;}
+  .modal-overlay.open{display:flex;}
+  .modal{background:#fff;border-radius:20px;padding:40px;max-width:460px;width:90%;text-align:center;animation:mIn .3s ease;}
+  @keyframes mIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--dark);margin-bottom:12px;}
+  .modal p{color:var(--gray);line-height:1.7;margin-bottom:24px;}
+  .close-btn{background:var(--purple);color:#fff;border:none;padding:12px 32px;border-radius:30px;font-size:.9rem;cursor:pointer;font-family:'Lato',sans-serif;}
+  @media(max-width:768px){.about-grid{grid-template-columns:1fr;gap:40px;}.form-grid{grid-template-columns:1fr;}.booking-form{padding:28px 20px;}.nav-links{display:none;}.about-badge{right:0;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Lucia <span>Brasil</span></div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#como-funciona">Como Funciona</a></li>
+    <li><a href="#agendar">Agendar</a></li>
+  </ul>
+  <a href="#agendar" class="nav-btn">Agendar Sessão</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Terapia & Cura Energética</div>
+    <h1>Lucia <em>Brasil</em></h1>
+    <p class="hero-subtitle">Terapeuta Consteladora · Familiar · Organizacional · Reikiana</p>
+    <p class="hero-desc">Um espaço seguro e acolhedor para sua jornada de autoconhecimento, cura e transformação. Aqui, cada sessão é um passo em direção ao seu equilíbrio interior.</p>
+    <div class="hero-btns">
+      <a href="#agendar" class="btn-primary">Agendar Sessão ✦</a>
+      <a href="#sobre" class="btn-outline">Conheça a Lucia</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span>Rolar</span></div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <div class="about-img-placeholder">
+        <div class="initial">LB</div>
+        <p>Lucia Brasil</p>
+        <p style="font-size:.8rem;opacity:.6;margin-top:4px;">Adicione sua foto aqui</p>
+      </div>
+      <div class="about-badge">
+        <div class="num">10+</div>
+        <div class="label">Anos de Prática</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="section-tag">✦ Sobre mim</span>
+      <h2 class="section-title">Transformação começa <em>de dentro</em></h2>
+      <div class="divider"></div>
+      <p>Sou Lucia Brasil, terapeuta com formação em Constelação Familiar, Constelação Organizacional e Reiki. Há mais de uma década dedico minha vida a auxiliar pessoas a encontrarem equilíbrio, clareza e cura.</p>
+      <p>Acredito que cada ser humano carrega em si uma sabedoria profunda. Meu papel é criar um espaço seguro para que essa sabedoria se manifeste e promova transformações reais e duradouras.</p>
+      <p>Cada sessão é única, respeitando o momento e a necessidade de cada cliente com total sigilo e ética profissional.</p>
+      <div class="about-tags">
+        <span class="tag">🌿 Constelação Familiar</span>
+        <span class="tag">🏢 Constelação Organizacional</span>
+        <span class="tag">✨ Reiki</span>
+        <span class="tag">💜 Autoconhecimento</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicos">
+  <span class="section-tag">✦ O que ofereço</span>
+  <h2 class="section-title" style="color:#fff">Serviços & <em style="color:var(--gold-light)">Terapias</em></h2>
+  <div class="divider"></div>
+  <p class="services-intro">Cada modalidade terapêutica foi cuidadosamente integrada para oferecer uma experiência completa de cura e autoconhecimento.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🌿</div>
+      <h3>Constelação Familiar</h3>
+      <p>Um método sistêmico que revela padrões ocultos e dinâmicas familiares que influenciam nossa vida. Trabalha com o campo morfogenético para trazer ordem, amor e fluxo para o sistema familiar.</p>
+      <div class="service-duration">⏱ 90 a 120 minutos</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <h3>Constelação Organizacional</h3>
+      <p>Aplicada ao ambiente de trabalho e negócios, identifica bloqueios e desequilíbrios em equipes, empresas e relações profissionais, promovendo harmonia e resultados mais fluidos.</p>
+      <div class="service-duration">⏱ 90 a 120 minutos</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <h3>Reiki</h3>
+      <p>Técnica milenar japonesa de canalização de energia vital universal. Promove equilíbrio físico, emocional e espiritual, desbloqueando centros de energia e restaurando o bem-estar integral.</p>
+      <div class="service-duration">⏱ 60 a 90 minutos</div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="como-funciona">
+  <div style="max-width:900px;margin:0 auto;text-align:center;">
+    <span class="section-tag">✦ Processo</span>
+    <h2 class="section-title">Como <em>funciona</em></h2>
+    <div class="divider" style="margin:0 auto;"></div>
+  </div>
+  <div class="how-steps" style="max-width:900px;margin:0 auto;">
+    <div class="step"><div class="step-num">1</div><h4>Escolha o Serviço</h4><p>Selecione a terapia que mais ressoa com suas necessidades no momento.</p></div>
+    <div class="step"><div class="step-num">2</div><h4>Escolha o Horário</h4><p>Veja os horários disponíveis e escolha o que melhor se encaixa na sua agenda.</p></div>
+    <div class="step"><div class="step-num">3</div><h4>Confirme o Agendamento</h4><p>Preencha seus dados e finalize. Você receberá uma confirmação em seguida.</p></div>
+    <div class="step"><div class="step-num">4</div><h4>Cuide de Você</h4><p>Apareça no horário marcado e permita-se vivenciar a transformação.</p></div>
+  </div>
+</section>
+
+<section class="booking" id="agendar">
+  <div class="booking-wrap">
+    <div style="text-align:center;margin-bottom:48px;">
+      <span class="section-tag">✦ Agendamento</span>
+      <h2 class="section-title">Agende sua <em>Sessão</em></h2>
+      <div class="divider" style="margin:0 auto;"></div>
+      <p style="color:var(--gray);margin-top:16px;">Preencha o formulário abaixo. Entrarei em contato para confirmar.</p>
+    </div>
+    <div class="booking-form" id="bookingForm">
+      <div class="form-grid">
+        <div class="form-group"><label>Nome Completo *</label><input type="text" id="clientName" placeholder="Seu nome"/></div>
+        <div class="form-group"><label>WhatsApp / Telefone *</label><input type="tel" id="clientPhone" placeholder="(11) 99999-9999"/></div>
+        <div class="form-group full"><label>E-mail *</label><input type="email" id="clientEmail" placeholder="seu@email.com"/></div>
+        <div class="form-group full">
+          <label>Tipo de Sessão *</label>
+          <select id="sessionType">
+            <option value="">Selecione uma terapia...</option>
+            <option value="Constelação Familiar">🌿 Constelação Familiar</option>
+            <option value="Constelação Organizacional">🏢 Constelação Organizacional</option>
+            <option value="Reiki">✨ Reiki</option>
+          </select>
+        </div>
+        <div class="form-group full"><label>Data *</label><input type="date" id="sessionDate" onchange="loadSlots()"/></div>
+        <div class="form-group full" id="slotsSection" style="display:none;">
+          <label>Horário Disponível *</label>
+          <div class="slot-grid" id="slotGrid"></div>
+        </div>
+        <div class="form-group full"><label>Mensagem (opcional)</label><textarea id="clientMessage" placeholder="Conte um pouco sobre o que te trouxe até aqui..."></textarea></div>
+      </div>
+      <button class="submit-btn" id="submitBtn" onclick="submitBooking()">✦ Confirmar Agendamento ✦</button>
+    </div>
+    <div class="success-msg" id="successMsg">
+      <div class="success-icon">💜</div>
+      <h3>Agendamento Realizado!</h3>
+      <p>Obrigada por confiar no meu trabalho. Em breve entrarei em contato para confirmar sua sessão.<br/><br/><strong>Até logo, com amor e luz.</strong> ✨</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Lucia <span>Brasil</span></div>
+  <p>Terapeuta Consteladora Familiar · Organizacional · Reikiana</p>
+  <p style="margin-top:8px;font-size:.75rem;opacity:.5;">© 2025 Lucia Brasil · Todos os direitos reservados</p>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/5511999999999" target="_blank">💬</a>
+
+<div class="modal-overlay" id="errorModal">
+  <div class="modal">
+    <h3>⚠️ Atenção</h3>
+    <p id="errorMsg">Por favor, preencha todos os campos obrigatórios.</p>
+    <button class="close-btn" onclick="document.getElementById('errorModal').classList.remove('open')">Entendi</button>
+  </div>
+</div>
+
+<script>
+// ╔══════════════════════════════════════════════╗
+// ║  FIREBASE REALTIME DATABASE — URL DO BANCO   ║
+// ╚══════════════════════════════════════════════╝
+const FIREBASE_URL = 'https://lucia-brasil-default-rtdb.firebaseio.com';
+
+// ── helpers REST ──────────────────────────────────────────────────────
+async function fbGet(path) {
+  const r = await fetch(`${FIREBASE_URL}/${path}.json`);
+  return r.json();
+}
+async function fbPost(path, data) {
+  const r = await fetch(`${FIREBASE_URL}/${path}.json`, {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(data)
+  });
+  return r.json();
+}
+
+// ── partículas ────────────────────────────────────────────────────────
+const pc = document.getElementById('particles');
+for(let i=0;i<20;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  const s=Math.random()*8+4;
+  p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*10}s;`;
+  pc.appendChild(p);
+}
+
+// ── data mínima ───────────────────────────────────────────────────────
+document.getElementById('sessionDate').min = new Date().toISOString().split('T')[0];
+
+let selectedSlot = null;
+
+// ── carrega horários do Firebase ──────────────────────────────────────
+async function loadSlots() {
+  const date = document.getElementById('sessionDate').value;
+  if(!date) return;
+
+  const grid = document.getElementById('slotGrid');
+  const section = document.getElementById('slotsSection');
+  grid.innerHTML = '<span style="color:var(--gray);font-size:.88rem;">⏳ Carregando horários...</span>';
+  section.style.display = 'block';
+  selectedSlot = null;
+
+  // busca slots configurados e bookings do dia em paralelo
+  const [slotsData, bookingsData] = await Promise.all([
+    fbGet('slots'),
+    fbGet('bookings')
+  ]);
+
+  // slots disponíveis para a data
+  let slots = [];
+  if(slotsData && slotsData[date]) {
+    slots = slotsData[date];
+  } else {
+    slots = defaultSlots(date);
+  }
+
+  // horários já ocupados
+  const booked = [];
+  if(bookingsData) {
+    Object.values(bookingsData).forEach(b => {
+      if(b.date === date && b.status !== 'cancelado') booked.push(b.slot);
+    });
+  }
+
+  if(slots.length === 0) {
+    grid.innerHTML = '<p style="color:var(--gray);font-size:.9rem;">Nenhum horário disponível para esta data. Por favor, escolha outra data.</p>';
+    return;
+  }
+
+  grid.innerHTML = slots.map(slot => {
+    const ocupado = booked.includes(slot);
+    return `<button class="slot-btn${ocupado?' booked':''}" ${ocupado?'disabled':''} data-slot="${slot}">${slot}${ocupado?' 🔒':''}</button>`;
+  }).join('');
+
+  grid.querySelectorAll('.slot-btn:not(.booked)').forEach(btn => {
+    btn.addEventListener('click', function(){
+      grid.querySelectorAll('.slot-btn').forEach(b=>b.classList.remove('selected'));
+      this.classList.add('selected');
+      selectedSlot = this.dataset.slot;
+    });
+  });
+}
+
+function defaultSlots(date) {
+  const day = new Date(date + 'T12:00:00').getDay();
+  if(day === 0) return [];
+  return ['09:00','10:30','14:00','15:30','17:00'];
+}
+
+// ── enviar agendamento para o Firebase ────────────────────────────────
+async function submitBooking() {
+  const name    = document.getElementById('clientName').value.trim();
+  const phone   = document.getElementById('clientPhone').value.trim();
+  const email   = document.getElementById('clientEmail').value.trim();
+  const type    = document.getElementById('sessionType').value;
+  const date    = document.getElementById('sessionDate').value;
+  const message = document.getElementById('clientMessage').value.trim();
+
+  if(!name||!phone||!email||!type||!date) { showError('Por favor, preencha todos os campos obrigatórios (*).'); return; }
+  if(!selectedSlot) { showError('Por favor, selecione um horário disponível.'); return; }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Enviando...';
+
+  const booking = {
+    name, phone, email, type, date,
+    slot: selectedSlot, message,
+    status: 'pendente',
+    createdAt: new Date().toISOString(),
+    messages: {}
+  };
+
+  try {
+    // salva booking no Firebase
+    const result = await fbPost('bookings', booking);
+    const bookingId = result.name; // chave gerada pelo Firebase
+
+    // salva notificação no Firebase
+    await fbPost('notifications', {
+      type: 'new_booking',
+      bookingId,
+      booking,
+      read: false,
+      createdAt: new Date().toISOString()
+    });
+
+    // ── WhatsApp via CallMeBot ───────────────────────────────────────
+    try {
+      const cfgData = await fbGet('config/callmebot');
+      if(cfgData && cfgData.phone && cfgData.apikey) {
+        const emoji = type.includes('Familiar')?'🌿':type.includes('Organizacional')?'🏢':'✨';
+        const dt = new Date(date+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+        const lines = [
+          '💜 *NOVO AGENDAMENTO — Lucia Brasil*','',
+          `${emoji} *Serviço:* ${type}`,
+          `👤 *Cliente:* ${name}`,
+          `📞 *Telefone:* ${phone}`,
+          `✉️ *E-mail:* ${email}`,
+          `📅 *Data:* ${dt}`,
+          `🕐 *Horário:* ${selectedSlot}`,
+          message?`💬 *Mensagem:* ${message}`:'',
+          '','➡️ Acesse o painel para confirmar a sessão.'
+        ].filter(l=>l!==null&&l!==undefined).join('%0A');
+        fetch(`https://api.callmebot.com/whatsapp.php?phone=${cfgData.phone}&text=${lines}&apikey=${cfgData.apikey}`).catch(()=>{});
+      }
+    } catch(e) { /* callmebot não configurado — ok */ }
+    // ────────────────────────────────────────────────────────────────
+
+    document.getElementById('bookingForm').style.display = 'none';
+    document.getElementById('successMsg').style.display  = 'block';
+
+  } catch(err) {
+    btn.disabled = false;
+    btn.textContent = '✦ Confirmar Agendamento ✦';
+    showError('Erro ao enviar. Verifique sua conexão e tente novamente.');
+  }
+}
+
+function showError(msg) {
+  document.getElementById('errorMsg').textContent = msg;
+  document.getElementById('errorModal').classList.add('open');
+}
+
+window.addEventListener('scroll',()=>{
+  document.querySelector('nav').style.boxShadow = window.scrollY>50?'0 4px 30px rgba(107,78,138,.1)':'none';
+});
+</script>
+</body>
+</html>
